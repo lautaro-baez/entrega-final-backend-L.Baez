@@ -1,0 +1,40 @@
+<h1>Lista de Productos</h1>
+
+<div>
+    {{#each payload}}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <h3>{{this.title}}</h3>
+            <p>Categoría: {{this.category}}</p>
+            <p>Precio: ${{this.price}}</p>
+            
+            <!-- Botón para ver detalles -->
+            <a href="/products/{{this._id}}"><button>Ver Detalles</button></a>
+            
+            <button onclick="addToCart('{{this._id}}')">Agregar al Carrito</button>
+        </div>
+    {{/each}}
+</div>
+
+<div>
+    {{#if hasPrevPage}}
+        <a href="/products?page={{prevPage}}">Anterior</a>
+    {{/if}}
+    
+    <span>Página {{page}} de {{totalPages}}</span>
+    
+    {{#if hasNextPage}}
+        <a href="/products?page={{nextPage}}">Siguiente</a>
+    {{/if}}
+</div>
+
+<script>
+    const cartId = "ACA_PON_EL_ID_DE_TU_CARRITO_DE_PRUEBA"; 
+    
+    async function addToCart(productId) {
+        try {
+            alert(`Simulación: Producto ${productId} agregado al carrito!`);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+</script>

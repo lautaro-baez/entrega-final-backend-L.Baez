@@ -1,0 +1,49 @@
+#  Entrega Final - Backend e-Commerce
+
+Proyecto Backend desarrollado con **Node.js**, **Express**, **MongoDB (Mongoose)** y **Handlebars** como motor de plantillas. Implementa persistencia completa de datos, paginación, filtros de búsqueda, ordenamiento dinámico y gestión de carritos mediante populates.
+
+---
+
+##  Tecnologías Utilizadas
+
+* **Node.js** - Entorno de ejecución
+* **Express.js** - Framework backend para Node
+* **MongoDB Atlas / Local** - Base de datos NoSQL
+* **Mongoose** - ODM para la modelación de datos
+* **mongoose-paginate-v2** - Plugin para paginación de consultas
+* **Express Handlebars** - Motor de plantillas para renderizado dinámico
+
+---
+
+###  Estructura del Proyecto
+
+```text
+├── src/
+│   ├── config/
+│   │   └── db.js              # Configuración de conexión a MongoDB
+│   ├── models/
+│   │   ├── product.model.js   # Esquema Mongoose con soporte de paginación
+│   │   └── cart.model.js      # Esquema Mongoose con referencias (populate)
+│   ├── routes/
+│   │   ├── products.router.js # Endpoints API de productos
+│   │   ├── carts.router.js    # Endpoints API de carritos
+│   │   └── views.router.js    # Rutas para el renderizado de vistas Handlebars
+│   ├── views/
+│   │   ├── layouts/
+│   │   │   └── main.handlebars
+│   │   ├── products.handlebars
+│   │   ├── productDetail.handlebars
+│   │   └── cart.handlebars
+│   ├── app.js                 # Punto de entrada de la aplicación
+│   └── seed.js                # Script para poblar la base de datos de prueba
+├── .gitignore
+├── package.json
+└── README.md
+
+---
+
+comandos para ejecutar el proyecto
+
+npm instal
+node src/seed.js
+npm run dev
